@@ -141,7 +141,8 @@ String readIMU() {
         az,
         gx,
         gy,
-        gz
+        gz,
+        temp.temperature
     );
 
     return String(buffer);
