@@ -91,6 +91,12 @@ def main():
 
             try:
                 text = packet_data.decode("utf-8", errors="strict")
+
+                # Respond to ESP32 auto-discovery pings
+                if text.strip() == "DISCOVER_SAFENET":
+                    sock.sendto(b"SAFENET_OK", address)
+                    continue
+
                 lines = text.splitlines()
                 if not lines:
                     continue
