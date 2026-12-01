@@ -6,24 +6,41 @@
 #include "wifiComm.h"
 
 const uint16_t UDP_PORT = 5000;
+
+// Timeout settings
+const uint16_t WIFI_CONNECT_TIMEOUT_S = 15;   // Max time to try saved Wi-Fi
+const uint16_t PORTAL_TIMEOUT_S       = 180;  // Max time to keep SafeNet-Setup AP open (3 min)
+const unsigned long DISCOVER_TIMEOUT_MS = 30000; // Max time to search for server (30 sec)
+
 IPAddress serverIP;
 bool serverFound = false;
 
 WiFiUDP udp;
 
-void discoverServer() {
+bool discoverServer() {
     Serial.println("Searching for SafeNet server...");
     char reply[32];
+    unsigned long discoverStart = millis();
 
     while (!serverFound) {
+        // Abort if discovery times out or Wi-Fi drops
+        if (millis() - discoverStart >= DISCOVER_TIMEOUT_MS) {
+            Serial.println("\nServer discovery timed out.");
+            return false;
+        }
+        if (WiFi.status() != WL_CONNECTED) {
+            Serial.println("\nWi-Fi disconnected during discovery.");
+            return false;
+        }
+
         // Broadcast discovery ping
         udp.beginPacket(WiFi.broadcastIP(), UDP_PORT);
         udp.print("DISCOVER_SAFENET");
         udp.endPacket();
 
         // Wait up to 1 second for a reply
-        unsigned long start = millis();
-        while (millis() - start < 1000) {
+        unsigned long pingStart = millis();
+        while (millis() - pingStart < 1000) {
             int packetSize = udp.parsePacket();
             if (packetSize > 0) {
                 int len = udp.read(reply, sizeof(reply) - 1);
@@ -31,15 +48,16 @@ void discoverServer() {
                 if (String(reply) == "SAFENET_OK") {
                     serverIP = udp.remoteIP();
                     serverFound = true;
-                    Serial.print("Server found at: ");
+                    Serial.print("\nServer found at: ");
                     Serial.println(serverIP);
-                    return;
+                    return true;
                 }
             }
             delay(10);
         }
         Serial.print(".");
     }
+    return true;
 }
 
 void initWiFi() {
@@ -47,15 +65,16 @@ void initWiFi() {
     WiFi.mode(WIFI_STA);
 
     WiFiManager wm;
+    wm.setConnectTimeout(WIFI_CONNECT_TIMEOUT_S);
+    wm.setConfigPortalTimeout(PORTAL_TIMEOUT_S);
 
-    // Optional: uncomment the line below to wipe saved Wi-Fi credentials on boot
+    // Optional: uncomment to wipe saved Wi-Fi credentials on boot
     // wm.resetSettings();
 
-    // Tries saved Wi-Fi first; if unavailable, opens an AP named "SafeNet-Setup"
     bool connected = wm.autoConnect("SafeNet-Setup");
 
     if (!connected) {
-        Serial.println("Failed to connect. Restarting ESP32...");
+        Serial.println("Wi-Fi/Portal timed out. Restarting ESP32...");
         delay(2000);
         ESP.restart();
     }
@@ -65,7 +84,13 @@ void initWiFi() {
     Serial.println(WiFi.localIP());
 
     udp.begin(UDP_PORT);
-    discoverServer();
+
+    if (!discoverServer()) {
+        Serial.println("Restarting ESP32 to retry...");
+        delay(2000);
+        ESP.restart();
+    }
+
     Serial.println("UDP ready.");
 }
 
