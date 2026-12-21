@@ -1,0 +1,47 @@
+{
+    "model_name": "GSR_1D_CNN",
+    "model_file": "gsr_1dcnn.keras",
+    "sampling_rate": 5,
+    "window_duration": 10,
+    "window_size": 50,
+    "adc_max": 4095,
+    "adc_resolution": 12,
+    "features": [
+        "normalizedGSR"
+    ],
+    "num_features": 1,
+    "num_classes": 3,
+    "input_shape": [
+        50,
+        1
+    ],
+    "class_names": [
+        "Relax",
+        "Normal",
+        "Stress"
+    ],
+    "label_map": {
+        "1": 0,
+        "2": 1,
+        "3": 2
+    },
+    "reverse_label_map": {
+        "0": 1,
+        "1": 2,
+        "2": 3
+    },
+    "normalization_formula": "((gsrValue - baseline) / baseline) * 100",
+    "internal_normalization": true,
+    "baseline_duration": 30,
+    "median_filter_size": 5,
+    "minimum_reference_range": 100,
+    "stress_increases_adc": true,
+    "training_label_source": "Adaptive rule-based classification",
+    "relax_threshold_percent": -5.0,
+    "stress_threshold_percent": 5.0,
+    "training_overlap_percent": 0,
+    "inference_overlap_percent": 50,
+    "inference_stride_samples": 25,
+    "prediction_interval_seconds": 5.0,
+    "random_seed": 42
+}

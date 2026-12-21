@@ -1,0 +1,21 @@
+GSR 1D CNN EVALUATION
+============================================================
+
+Test windows: 26
+Test loss: 0.099721
+Test accuracy: 92.31%
+
+              precision    recall  f1-score   support
+
+       Relax     0.0000    0.0000    0.0000         2
+      Normal     0.8462    1.0000    0.9167        11
+      Stress     1.0000    1.0000    1.0000        13
+
+    accuracy                         0.9231        26
+   macro avg     0.6154    0.6667    0.6389        26
+weighted avg     0.8580    0.9231    0.8878        26
+
+Confusion matrix:
+[[ 0  2  0]
+ [ 0 11  0]
+ [ 0  0 13]]

@@ -1,0 +1,50 @@
+GSR TINYML MODEL EVALUATION
+============================================================
+
+Quantization: Full INT8
+Resource variables: Frozen
+Target: ESP32
+Library: Chirale_TensorFlowLite.h
+
+Keras accuracy: 92.31%
+TFLite accuracy: 92.31%
+Accuracy difference: 0.00 pp
+Prediction agreement: 100.00%
+Average confidence: 96.29%
+Input clipping: 0.0000%
+Desktop inference time: 0.0254 ms
+
+Keras file size: 527.22 KB
+TFLite model size: 52.70 KB
+Header text file size: 338.64 KB
+File size reduction: 90.01%
+
+REQUIRED TFLITE OPERATORS
+----------------------------------------
+SUB | Version: 2
+MUL | Version: 2
+RESHAPE | Version: 1
+CONV_2D | Version: 3
+MAX_POOL_2D | Version: 2
+MEAN | Version: 2
+FULLY_CONNECTED | Version: 4
+SOFTMAX | Version: 2
+
+CLASSIFICATION REPORT
+----------------------------------------
+              precision    recall  f1-score   support
+
+       Relax     0.0000    0.0000    0.0000         2
+      Normal     0.8462    1.0000    0.9167        11
+      Stress     1.0000    1.0000    1.0000        13
+
+    accuracy                         0.9231        26
+   macro avg     0.6154    0.6667    0.6389        26
+weighted avg     0.8580    0.9231    0.8878        26
+
+CONFUSION MATRIX
+[[ 0  2  0]
+ [ 0 11  0]
+ [ 0  0 13]]
+
+ESP32 hardware compatibility has not been verified.
