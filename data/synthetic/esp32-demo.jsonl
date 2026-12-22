@@ -1,0 +1,4 @@
+{"schema_version":1,"device_id":"synthetic-esp32-01","session_id":"demo-session","sequence":0,"device_time_ms":0,"accel_m_s2":[0.1,0.0,9.8],"gyro_rad_s":[0.0,0.0,0.01],"gsr_raw":2000}
+{"schema_version":1,"device_id":"synthetic-esp32-01","session_id":"demo-session","sequence":1,"device_time_ms":20,"accel_m_s2":[0.2,0.1,9.7],"gyro_rad_s":[0.0,0.0,0.01],"gsr_raw":2004}
+{"schema_version":1,"device_id":"synthetic-esp32-01","session_id":"demo-session","sequence":3,"device_time_ms":60,"accel_m_s2":[0.1,0.0,9.9],"gyro_rad_s":[0.01,0.0,0.02],"gsr_raw":2005}
+{"schema_version":1,"device_id":"synthetic-esp32-01","session_id":"demo-session","sequence":2,"device_time_ms":40,"accel_m_s2":[0.0,0.1,9.8],"gyro_rad_s":[0.0,0.01,0.02]}

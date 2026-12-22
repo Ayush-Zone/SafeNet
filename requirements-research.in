@@ -1,0 +1,20 @@
+# Python 3.12 on Windows, CPU model development and conversion
+numpy
+pandas
+scipy
+scikit-learn
+tensorflow
+opencv-python
+matplotlib
+ipykernel
+pyserial
+
+# Geofencing, API, MQTT, PostgreSQL and mobile notifications
+geopy
+shapely
+fastapi
+uvicorn
+paho-mqtt
+psycopg[binary]
+firebase-admin
+httpx

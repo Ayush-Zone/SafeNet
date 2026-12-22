@@ -1,0 +1,25 @@
+name: bit-mesra-dev
+services:
+  database:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: wearable
+      POSTGRES_USER: wearable
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U wearable -d wearable"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  mqtt:
+    image: eclipse-mosquitto:2
+    ports:
+      - "127.0.0.1:51883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+volumes:
+  pgdata:

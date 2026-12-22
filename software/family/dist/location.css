@@ -1,0 +1,80 @@
+#osm{position:absolute;inset:0;z-index:0;background:#e8f0f6}
+#osm .leaflet-control-attribution{font-family:Manrope,Arial,sans-serif;font-size:12px;background:#fffffff2;color:#354966;line-height:1.65}
+#osm .leaflet-control-attribution a{color:#184bae;display:inline}
+#osm .leaflet-control-attribution a:hover{text-decoration:underline}
+.map .center{bottom:31px}
+.map .zoom,.map .center{z-index:2}
+.osm-avatar,.osm-dot{display:block;border-radius:50%;background:white;box-shadow:0 2px 9px #2339614a}
+.osm-avatar{border:3px solid var(--blue);padding:2px;width:44px;height:44px}
+.osm-avatar .face{width:34px;height:34px}
+.osm-dot{background:#006e66;width:22px;height:22px;margin:11px;border:3px solid white;box-shadow:0 0 0 7px #0ba99531,0 2px 7px #23396150}
+.stale .osm-dot{background:#637386;box-shadow:0 0 0 6px #63738624}
+#tileMessage{position:absolute;z-index:1;left:12px;top:12px;font-size:.8rem;padding:6px 9px;border-radius:9px;background:#fff8df;color:#654811;max-width:65%}
+.neutral{background:#e9eff9;color:#405472}
+.sourceButtons{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sourceButtons button{flex:auto;min-height:44px;padding-inline:13px;white-space:nowrap}
+.secondary{font-weight:750;color:var(--blue);border:1px solid #c8daf9;border-radius:12px;font-size:.91rem;padding:10px 15px;min-height:44px}
+.secondary:hover{background:#eff5ff}
+.serial{margin-top:9px}
+.phoneSources{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:space-between}
+.pairBox{background:#f2f7ff;border:1px solid #d4e2fc;border-radius:14px;padding:15px;margin:14px 0}
+.pairBox span,.pairBox label{display:block;font-size:.8rem;color:#486184;font-weight:700}
+#pairIP,#pairCode{display:block;font:700 1.03rem/1.5 Consolas,monospace;max-width:100%;color:#153976}
+#pairIP{background:transparent;border:0;opacity:1;margin:3px 0 12px;padding:0}
+#pairCode{margin-top:4px;font-size:clamp(.87rem,3.8vw,1.18rem);overflow-wrap:anywhere;user-select:all}
+#pairInfo summary{cursor:pointer;color:var(--blue);font-weight:750;font-size:.91rem;margin:12px 0}
+#apkAddress{overflow-wrap:anywhere;font-size:.9rem;color:#16396b}
+#apkQR:not([hidden]){display:block;width:155px;max-width:100%;image-rendering:pixelated;margin-bottom:8px}
+dialog a.primary{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.divider{height:1px;background:var(--border);margin:12px 0 20px}
+.sourcePanel .privacy{font-size:.85rem;line-height:1.66;margin:18px 0 0}
+.sourcePanel p{margin-bottom:8px}
+.sourcePanel .timeline{padding:0}
+#latlon{width:100%;color:var(--ink);font:inherit;border:1px solid #bccde4;background:white;border-radius:12px;padding:13px;margin-top:9px}
+.sourcePanel p a{color:var(--blue);text-decoration:underline}
+#invalid{color:#a5233c;font-size:.9rem}
+#coords{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#quality{text-align:center}
+.mapCard .foot .link{flex:none}
+@media(max-width:500px){
+ .mapCard .foot{flex-wrap:wrap}
+ .mapCard .foot .tile{display:none}
+ .mapCard .foot .link{min-height:40px}
+ .map.big{height:clamp(235px,36dvh,325px)}
+ .sourcePanel{margin-bottom:5px}
+ .sourceButtons button{font-size:.85rem}
+}
+
+/* Temporary safety drills stay in the active Location session. */
+.location .columns{align-items:start}
+.drillCard [hidden],.drillAlert[hidden]{display:none}
+.drillCard .row{gap:8px;flex-wrap:wrap}
+.drillCard .link{min-height:36px}
+.drillCard #testGuide{margin:5px 0 13px;font-size:.9rem}
+.testOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tone-red{--tone:#ad1639;--wash:#ffedf1}
+.tone-amber{--tone:#8f5100;--wash:#fff4db}
+.tone-green{--tone:#006854;--wash:#e2f7ef}
+.tone-grey{--tone:#455571;--wash:#eef2f8}
+.testOptions button{flex-direction:column;gap:2px;border:1px solid transparent;border-radius:12px;padding:9px 1px;background:var(--wash);color:var(--tone)}
+.testOptions button[aria-pressed=true]{border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}
+.testOptions button:hover{border-color:var(--tone)}
+.testOptions button span{font-size:.74rem;font-weight:700}
+.testOptions button b{font-size:.95rem;font-variant-numeric:tabular-nums}
+#rangeResult{margin-top:10px;padding:11px 12px;border-radius:10px;background:var(--wash);color:var(--tone);font-weight:800;font-size:.9rem}
+#previewSos,#showRings{margin-top:12px;width:100%}
+.drillAlert{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-radius:16px;background:#ffedf1;border:1px solid #fac7d3;padding:15px 20px;color:#a51c38;margin:0 0 14px;scroll-margin:16px}
+.drillAlert p{font-size:.87rem;color:inherit}
+.drillAlert button{margin-left:auto}
+.drillAlert.resolved{background:#e2f7ef;color:#006854;border-color:#bbe8d7}
+@media(max-width:430px){
+ .testOptions{gap:5px}
+ .testOptions button b{font-size:.83rem}
+ .testOptions button span{font-size:.67rem}
+ .drillAlert{padding:13px;gap:8px}
+ .drillAlert button{width:100%}
+ .drillAlert p{font-size:.78rem}
+}
+
+.osm-dot.redPoint{background:#b42343;box-shadow:0 0 0 5px #b4234326,0 2px 7px #23396150}
+.osm-dot.amberPoint{background:#a46504;box-shadow:0 0 0 5px #a4650426,0 2px 7px #23396150}

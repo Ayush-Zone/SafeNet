@@ -1,0 +1,109 @@
+.soundControls{display:flex;gap:12px;align-items:center}
+.soundControls [hidden]{display:none}
+.soundControls button{font-size:.81rem}
+@media(max-width:1150px){
+  .bar{flex-wrap:wrap;height:auto!important;min-height:68px;padding:8px 0}
+  .bar .right{display:contents}
+  .bar .soundControls{order:5;width:100%;justify-content:flex-end}
+  .soundControls button{min-height:30px}
+}
+.overview{padding-top:14px}
+#csvLog[hidden]{display:none}
+.firebasePanel{padding:16px 20px;overflow-wrap:anywhere}
+#cloudStatus{font-size:.86rem;margin-top:6px}
+#cloudFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0;max-height:235px;overflow:auto}
+#cloudFields div{border-top:1px solid var(--border);padding-top:6px}
+#cloudFields dt{color:var(--muted);font-size:.78rem}
+#cloudFields dd{font-size:.92rem;font-weight:750;margin:0}
+@media(max-width:880px){.firebasePanel{grid-row:1}}
+.overview .hero{min-height:104px;padding:16px 24px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.overview .hero:before{background-position:72% bottom;opacity:.83;mask-image:linear-gradient(90deg,transparent 52%,black 62%,black 67%,transparent 77%)}
+.overview .avatar .face{width:65px}
+.overview .avatar i{width:17px;height:17px;bottom:0;right:0}
+.overview h1{font-size:1.55rem}
+.overview .sub{font-size:.86rem;margin-top:3px}
+.overview .device{display:none}
+.overview .request{margin:0}
+.monitorBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:7px 2px}
+.monitorBar .line,.metricText,#signal{font-size:.8rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.monitorBar select{font:inherit;color:var(--ink);font-weight:800;padding:7px 9px;background:white;border:1px solid #d3deef;border-radius:9px;cursor:pointer}
+#fall[hidden]{display:none}
+.overview .cards{margin-top:0;gap:14px}
+.overview .metric{padding:14px 17px}
+.overview .metric .line{min-height:34px}
+.overview .metric .tile{width:32px;height:32px;border-radius:10px}
+.overview .read{margin-top:4px}
+.metricText{display:block}
+.chart{display:block;margin:6px 0;height:46px}
+.trace{width:100%;height:100%;color:var(--accent);overflow:visible}
+.motionTrack{height:100%;display:flex;align-items:center;gap:3px;overflow:hidden}
+.motionTrack i{display:grid;place-items:center;border-radius:7px;background:#eaf2ff;color:#225dd8;height:31px;flex:1;min-width:0}
+.detailTrend{margin:20px 0}
+.detailTrend .line{display:none}
+.detailTrend .chart{height:115px;margin:12px 0}
+.overview .columns{margin-top:14px;gap:14px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.overview .head{min-height:52px;padding:5px 18px}
+.overview .foot{padding:10px 18px}
+.overview .map{height:clamp(190px,28vh,300px);flex:1 0 auto}
+.overview .mapCard{display:flex;flex-direction:column}
+.quickTest{margin:0 18px}
+.quickTest .drillCard>.row{justify-content:flex-end}
+.quickTest .drillCard h2{display:none}
+.quickTest .drillCard{position:relative}
+.quickTest #testGuide{font-size:.79rem;margin:0 0 8px;max-width:68%;min-height:36px}
+.quickTest .drillCard>.row{position:absolute;top:0;right:0}
+.quickTest #previewSos,.quickTest #showRings{min-height:37px;margin-top:8px;padding:7px}
+.quickTest #rangeResult{padding:6px 10px;margin-top:6px}
+.quickTest .testOptions button{padding:5px}
+#savedAlerts{margin:8px 0;max-height:124px;overflow-y:auto}
+#savedAlerts .timeline{padding:0 18px}
+#savedAlerts li{min-height:53px;padding:6px 0;gap:10px}
+#savedAlerts b{font-size:.88rem}
+#savedAlerts p,#savedAlerts time{font-size:.76rem}
+#savedAlerts .tile{width:32px;height:32px}
+.overview #drillAlert:not([hidden]){margin:12px 0 0}
+@media(min-width:881px) and (max-height:820px){
+  body:has(.overview) .bar{height:62px}
+  .overview .hero{min-height:78px;padding:9px 18px}
+  .overview .avatar .face{width:55px}
+  .overview .metric{padding:10px 14px}
+  .overview .chart{height:36px}
+  .overview .map{height:180px}
+  #savedAlerts{max-height:62px}
+}
+@media(max-width:1050px){
+  .overview .hero:before{opacity:.32}
+  .quickTest .drillCard>.row{position:static;justify-content:flex-start}
+  .quickTest #testGuide{max-width:none;min-height:0}
+  .overview .metric{padding:12px}
+  .monitorBar .line{gap:6px;font-size:.76rem}
+}
+@media(max-width:880px){
+  .overview .columns{grid-template-columns:1fr}
+  .overview .recent{grid-row:1}
+  .quickTest .drillCard>.row{position:absolute;right:0}
+  .quickTest #testGuide{max-width:65%;min-height:36px}
+  .overview .hero:before{display:none}
+  .monitorBar .line{width:100%;justify-content:space-between}
+}
+@media(max-width:630px){
+  .overview .hero{flex-wrap:wrap;padding:13px;gap:8px}
+  .overview .request{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .overview .avatar .face{width:52px}
+  .overview h1{font-size:1.18rem}
+  .overview .sub{font-size:.75rem}
+  .overview .cards{gap:9px}
+  .overview .metric{padding:10px}
+  .overview .metric .line{gap:6px;line-height:1.22}
+  .metricText{font-size:.71rem;min-height:33px}
+  .monitorBar .line{font-size:.72rem}
+  .monitorBar span{text-align:right}
+  .motionTrack i:nth-child(even){display:none}
+  .quickTest{margin:0 12px}
+  .overview .head{padding:6px 12px;flex-wrap:wrap}
+  .overview h2{font-size:.96rem}
+  .quickTest .drillCard>.row{position:static;justify-content:flex-start}
+  .quickTest #testGuide{max-width:none;min-height:0}
+  #csvLog,.monitorBar select{flex:none}
+  .overview .map{height:231px}
+}
